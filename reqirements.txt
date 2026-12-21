@@ -1,0 +1,8 @@
+reqirements
+numpy
+matplotlib
+scipy
+pandas
+jupyter
+ipykernel
+tqdm
