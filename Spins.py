@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 L = 32
 T = 2
 J = 1
-MCS = 10000
+MCS = 1000
 spins = np.random.choice([-1,1], size = (L,L))
 print(spins)
 def Energy(spins):
