@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-L = 5
+L = 32
 T = 2
 J = 1
 MCS = 10000
@@ -13,7 +13,7 @@ def Energy(spins):
             energy += -J*spins[i,j]*(spins[(i+1)%L,j] + spins[i,(j+1)%L])
     return energy
 def Calculate_dE(spins,i,j):
-    neighbours = spins[(i+1)%L, j] + spins[(i-1)%L, j] + spins[(i,(j+1)%L)] + spins[i, (j-1)%L]
+    neighbours = spins[(i+1)%L, j] + spins[(i-1)%L, j] + spins[(i, (j+1)%L)] + spins[i, (j-1)%L]
     dE= 2*J*spins[i,j]*neighbours
     return dE
 energies = []
@@ -26,7 +26,7 @@ for step in range(MCS):
         if (dE <= 0):
             spins[i,j] *= -1
         else:
-            prob = np.exp(dE/T)
+            prob = np.exp(-dE/T)
             if (np.random.random() < prob):
                 spins[i,j] *= -1
     energies.append(Energy(spins)/(L*L))
